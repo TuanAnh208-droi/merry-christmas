@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js & OrbitControls -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- MÀN HÌNH KHÓA -->
+  <div id="lock-screen" class="screen active">
+    <h1 class="lock-title">❄ MERRY CHRISTMAS ❄</h1>
+    <div class="lock-card">
+      <div class="photo-frame">
+        <img src="anh1.jpg" alt="Ảnh kỷ niệm" onerror="this.src='https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=600'" />
+      </div>
+      <div class="keypad-box">
+        <div class="pass-display">
+          <span id="pass-text"></span>
+          <span class="cursor">|</span>
+        </div>
+        <div class="keypad">
+          <button onclick="pressKey('1')">1</button>
+          <button onclick="pressKey('2')">2</button>
+          <button onclick="pressKey('3')">3</button>
+          <button onclick="pressKey('4')">4</button>
+          <button onclick="pressKey('5')">5</button>
+          <button onclick="pressKey('6')">6</button>
+          <button onclick="pressKey('7')">7</button>
+          <button onclick="pressKey('8')">8</button>
+          <button onclick="pressKey('9')">9</button>
+          <button class="btn-clear" onclick="clearPass()">C</button>
+          <button onclick="pressKey('0')">0</button>
+          <button class="btn-ok" onclick="checkPass()">OK</button>
+        </div>
+        <p class="hint">Gợi ý: Nhập 2804 nhé!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH 3D CHÍNH -->
+  <div id="main-screen" class="screen">
+    <div id="canvas-container"></div>
+
+    <div class="overlay-header">
+      <h1>MERRY CHRISTMAS</h1>
+      <p>"May your Christmas be filled with magic and joy!"</p>
+    </div>
+
+    <!-- Bong bóng thoại của người tuyết -->
+    <div id="snowman-bubble" class="speech-bubble">Chào bạn! Kéo chuột để xoay cây thông nhé ❄️</div>
+
+    <!-- Thanh nút bấm phía dưới -->
+    <div class="bottom-bar">
+      <button class="action-btn" onclick="openLetter()">💌 Đọc Thư</button>
+      <button class="action-btn" onclick="openGallery()">🖼️ Xem Ảnh</button>
+    </div>
+
+    <!-- Popup Đọc Thư -->
+    <div id="letter-modal" class="modal">
+      <div class="modal-content letter-box">
+        <span class="close-btn" onclick="closeModal('letter-modal')">&times;</span>
+        <h2>❄ MERRY CHRISTMAS ❄</h2>
+        <p class="letter-body">
+          Gửi người đặc biệt,<br /><br />
+          Chúc bạn một mùa Giáng sinh thật ấm áp, an lành và tràn ngập niềm vui bên những người thương yêu. Mong rằng mọi điều tốt đẹp nhất sẽ đến với bạn trong năm mới sắp tới!<br /><br />
+          Giáng sinh vui vẻ nhé! 🎄✨
+        </p>
+        <div class="letter-photo">
+          <img src="anh1.jpg" alt="Kỷ niệm" onerror="this.src='https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=600'" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup Xem Ảnh -->
+    <div id="gallery-modal" class="modal">
+      <div class="modal-content gallery-box">
+        <span class="close-btn" onclick="closeModal('gallery-modal')">&times;</span>
+        <h2>❄ KỶ NIỆM GIÁNG SINH ❄</h2>
+        <div class="slider">
+          <button class="nav-btn" onclick="changePhoto(-1)">&#10094;</button>
+          <img id="gallery-img" src="anh1.jpg" alt="Ảnh kỷ niệm" />
+          <button class="nav-btn" onclick="changePhoto(1)">&#10095;</button>
+        </div>
+        <p id="photo-counter">Ảnh 1 / 3</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
